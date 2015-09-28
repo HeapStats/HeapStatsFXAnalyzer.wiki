@@ -5,17 +5,18 @@
 HeapStats FX Analyzer is one of offline tool for visualizing Java heap dump in 
 Java applications. HeapStats FX Analyzer analyzes Java heap dumps by parsing 
 the heapstats' snapshot file, showing graphical information of Java's garbage 
-collection (GC) and status of objects allocated in the heap. Heapstats FX 
+collection (GC) and status of objects allocated in the heap. HeapStats FX 
 Analyzer also allows you to export the data in CSV (comma separated values) text 
 file format, which may be easily retrieved into a verity of applications 
 for further processing and analysis.
 
-==Start Heapstats Analyzer==
+==Start HeapStats Analyzer==
 
 ===Log Data Pane===
+------------------------------
 
   a) Click the "LOG SELECT" button to display the "Open" popup window, 
-  in order to select the log file collected by the Heapstats Agent.
+  in order to select the log file collected by the HeapStats Agent.
 
   b) Select the log file (e.g. heapstats_log.csv) you want to display.
   If you want to select more than one file, please press with the "shift"
@@ -32,7 +33,7 @@ for further processing and analysis.
 ===SnapShot Data Pane===
 
   a) Click the "SELECT DATA" button to display the "Open" popup window, 
-  in order to select the data files created by the Heapstats Agent.
+  in order to select the data files created by the HeapStats Agent.
 
   b) Select the data files (e.g. heapstat_snapshot.dat) you want to analyze.
   If you want to select more than one file, please press with the "shift"
@@ -54,7 +55,7 @@ for further processing and analysis.
 
 ===Resource Data Tab===
 
-Resource Data Tab displays the logs from Heapstats Agent on the specified
+Resource Data Tab displays the logs from HeapStats Agent on the specified
 range of snapshots.
 
 - Java CPU
@@ -110,7 +111,7 @@ range of snapshots.
 ===Log Detail Data Tab===
 
 Log Detail Data Tab displays the information from the fault analysis-related
-archive file, which collected and compiled by the Heapstats Agent. The file was 
+archive file, which collected and compiled by the HeapStats Agent. The file was 
 sorted the oldest dated events on top and latest at the bottom. There is no 
 information to display in the view, if the archive file is not collected.
 Click the "..." button to display the detail in the textarea. It is able to 
@@ -436,7 +437,7 @@ Class Search selects the classes to limit the view.
     
 ==Language==
 
-Heapstats Analyzer supports two languages for display in English or Japanese.
+HeapStats Analyzer supports two languages for display in English or Japanese.
 You can specify the following argument in the "heapstats.properties" property.
 "en" is set the default language to English. "ja" is set the default language
 to Japanese.
