@@ -38,24 +38,24 @@ Resource Data Tab displays the logs from Agent on the specified range of snapsho
 These graphs display the following information.
 
 ; Java CPU
-: '''user''':         CPU time spent by the process to execute user-written code
-: '''system''':       CPU time spent by the process to execute system call
+: '''user:'''         CPU time spent by the process to execute user-written code
+: '''system:'''       CPU time spent by the process to execute system call
 
 ; System CPU
 
-: '''user''':          CPU time spent on entire system executing user-written code
-: '''nice''':          CPU time spent on entire system executing user-written code which in low priority
-: '''idle''':          Idle CPU usage of entire system
-: '''I/O wait''':      I/O usage of entire system
-: '''IRQ''':           IRQ(Interrupt ReQuest) usage of entire system
-: '''soft IRQ''':      Software IRQ usage of entire system
-: '''steal''':         CPU steal usage being used by the virtual machines
-: '''guest''':         CPU usage being used for virtual guest</nowiki>
+: '''user:'''          CPU time spent on entire system executing user-written code
+: '''nice:'''          CPU time spent on entire system executing user-written code which in low priority
+: '''idle:'''          Idle CPU usage of entire system
+: '''I/O wait:'''      I/O usage of entire system
+: '''IRQ:'''           IRQ(Interrupt ReQuest) usage of entire system
+: '''soft IRQ:'''      Software IRQ usage of entire system
+: '''steal:'''         CPU steal usage being used by the virtual machines
+: '''guest:'''         CPU usage being used for virtual guest</nowiki>
 
 ; Java Memory
 
-: '''RSS(KB)''':      The number of pages which are currently being used
-: '''VSZ(KB)''':      Total size of memory the process occupies in virtual memory
+: '''RSS(KB):'''      The number of pages which are currently being used
+: '''VSZ(KB):'''      Total size of memory the process occupies in virtual memory
 
 ; Threads
 : The number of threads currently executing in Java application
@@ -72,14 +72,14 @@ These graphs display the following information.
 ; Table
 : Process reports which show the average and peak.
 
-: '''Average of CPU usage''':     The average CPU usage
-: '''Peak of CPU usage''':        The peak CPU usage
-: '''Average of VSZ''':           The average virtual memory usage
-: '''Peak of VSZ''':              The peak virtual memory usage
-: '''Average of RSS''':           The average physical memory usage
-: '''Peak of RSS''':              The peak physical memory usage
-: '''Average of live threads''':  The average live threads
-: '''Peak of live threads''':     The peak live threads
+: '''Average of CPU usage:'''     The average CPU usage
+: '''Peak of CPU usage:'''        The peak CPU usage
+: '''Average of VSZ:'''           The average virtual memory usage
+: '''Peak of VSZ:'''              The peak virtual memory usage
+: '''Average of RSS:'''           The average physical memory usage
+: '''Peak of RSS:'''              The peak physical memory usage
+: '''Average of live threads:'''  The average live threads
+: '''Peak of live threads:'''     The peak live threads
 
 ===Log Detail Data Tab===
 
@@ -92,41 +92,40 @@ Then, select "File Date" to display the detail in the bottom textarea.
 It displays the following information in table format.
 
 ;File Date
-:'''FileName''':        The name of current archive file displayed
-:'''envInfo.txt''':     JVM environmental information & kernel/libc information '''''(*1)'''''
-:'''redhat-release''':  RedHat distributions information file (The filename is belong to the execution environment)
-:'''cmdline''':         Process parameter file
-:'''status''':          Process status file
-:'''smaps''':           Memory mapping data file
-:'''limits''':          Process resource limits file
-:'''Socket''':          Socket endpoint and owner information
-:'''ThreadDump''':      Thread dump data(only display deadlock detected by LogTrigger)
+:'''FileName:'''        The name of current archive file displayed
+:'''envInfo.txt:'''     JVM environmental information & kernel/libc information (see'''''*1''''')
+:'''redhat-release:'''  RedHat distributions information file (The filename is belong to the execution environment)
+:'''cmdline:'''         Process parameter file
+:'''status:'''          Process status file
+:'''smaps:'''           Memory mapping data file
+:'''limits:'''          Process resource limits file
+:'''Socket:'''          Socket endpoint and owner information
+:'''ThreadDump:'''      Thread dump data(only display deadlock detected by LogTrigger)
 
 ;(*1) Parameter list of "envInfo.txt" 
-:'''CollectionDate''': Date of collected information(format: "yyyyMMDD HH:mm:ss")
-:'''LogTrigger''': Trigger of collected logs(fault occurred/signal caught/deadlock detected)
-:'''VmVersion''': Version information of virtual machine
-:'''OsRelease''': OS Release Information
-:'''LibCVersion''': Version information of libc
-:'''LibCRelease''': Release Information of libc
-:'''VmName''': Name of virtual machine
-:'''ClassPath''': Path of class
-:'''EndorsedPath''': Endorsed ClassPath
-:'''JavaVersion''': Version information of Java
-:'''JavaHome''': Path of JAVA_HOME
-:'''BootClassPath''': Path of BootClassPath
-:'''VmArgs''': Startup arguments for virtual machine
-:'''VmFlags''': Startup flag for virtual machine
-:'''JavaCmd''': Java Command-line options
-:'''VmTime''': Startup time of virtual machine(msec)
+:'''CollectionDate:''' Date of collected information(format: "yyyyMMDD HH:mm:ss")
+:'''LogTrigger:''' Trigger of collected logs(fault occurred/signal caught/deadlock detected)
+:'''VmVersion:''' Version information of virtual machine
+:'''OsRelease:''' OS Release Information
+:'''LibCVersion:''' Version information of libc
+:'''LibCRelease:''' Release Information of libc
+:'''VmName:''' Name of virtual machine
+:'''ClassPath:''' Path of class
+:'''EndorsedPath:''' Endorsed ClassPath
+:'''JavaVersion:''' Version information of Java
+:'''JavaHome:''' Path of JAVA_HOME
+:'''BootClassPath:''' Path of BootClassPath
+:'''VmArgs:''' Startup arguments for virtual machine
+:'''VmFlags:''' Startup flag for virtual machine
+:'''JavaCmd:''' Java Command-line options
+:'''VmTime:''' Startup time of virtual machine(msec)
 
 
 ==Snapshot Tab==
 
 ===Summary Data Tab===
 
-Summary Data Tab displays statistical information on the specified range of
-snapshots.
+Summary Data Tab displays statistical information on the specified range of snapshots.
 
 If you click the graph region, then a white vertical line appears at the
 clicked GC Time. In addition, a white vertical line also appears on the
@@ -134,14 +133,11 @@ other graphs(Statistics Chart, Delta Rank LineChart, and Heap Usage
 StackedAreaChart) at the same GC Time, and Heap Usage PieChart is redrawn
 at the same GC Time.
 
-- Statistics Chart
-
-  It displays the following information graphically.
-
-  - Total Heap Size (KB)
-  - New Heap Usage (KB)
-  - Old Heap Usage (KB)
-  - GC Time (msec)
+;Statistics Chart
+:Total Heap Size (KB)
+:New Heap Usage (KB)
+:Old Heap Usage (KB)
+:GC Time (msec)
 
 - Summary
 
@@ -208,74 +204,45 @@ The data for the initial display is provided as the oldest snapshot from
 the source data file. To display a specified snapshot, you can click on 
 any snapshot from the "Heap Usage StackedAreaChart" of "Delta Data Tab".
 
-- SnapShot Information
+These graphs display the following information.
 
-  It displays the following information in the table format.
-    
-    Date                 Date of the snapshot
-    Entries              Total number of the entries
-    Total Heap Usage     Total amount of the heap usage
-    SnapShot Cause       Cause of snapshot (GC、DataDumpRequest、Interval）
-    GC Cause             GC Cause List (see *2)
-  
-  *2 GC Cause List
-    System.gc()
-      - GC is explicitly invoked by the Java application.
-    FullGCAlot
-      - A large number of the Old generation GC (FullGC) occurs.
-    ScavengeAlot
-      - A large number of the Young generation GC (Scavenge GC) occurs.
-    Allocation Profiler
-      - GC is explicitly invoked by Allocation Profiler.
-    JvmtiEnv ForceGarbageCollection
-      - GC is explicitly invoked by JavaTM Virtual Machine Tool Interface 
-        (JVM TI).
-    No GC
-      - No GC occurs.
-    Allocation Failure
-      - GC is triggered due to the total heap is filled.
-    GCLocker Initiated GC
-      - GC is triggered when a JNI Critical section is released.
-    Heap Inspection Initiated GC
-      - GC is invoked by the heap inspection tool.
-    Heap Dump Initiated GC
-      - GC is triggered by the heap dump.
-    Tenured Generation Full
-      - Full GC is triggered due to the Old Heap (Old Generation) is filled. 
-    Permanent Generation Full
-      - Full GC is triggered due to the Perm Heap (Permanent Generation) is 
-        filled. 
-    CMS Generation Full
-       - Full GC is triggered due to the CMS Generation is filled.
-    CMS Initial Mark
-       - GC required when a concurrent collection cycle is started.
-    CMS Final Remark
-       - GC required when the concurrent remark phase is finished.
-    Old Generation Expanded On Last Scavenge
-       - Full GC required when the Old Heap (Old Generation) is expanded 
-         on last Scavenge GC.
-    Old Generation Too Full To Scavenge
-       - Full GC required when the Old Heap (Old Generation) is too full 
-         during Scavenge GC.
-    Last ditch collection
-       - GC required when the system is out of memory.
-    ILLEGAL VALUE - last gc cause - ILLEGAL VALUE
-       - GC required when an illegal value occurred at the last GC.
-    unknown GCCause
-       - GC required when an unknown GC cause occurred.
-  
-- Heap Usage PieChart
-  
-  It displays the heap usage per objects in a pie chart. The number of 
-  objects contains each Top 5 heap usage objects (set by the default 
-  ranking graph level) and the rest of objects as a group. 
+;SnapShot Information
+: '''Date:'''                 Date of the snapshot
+: '''Entries:'''              Total number of the entries
+: '''Total Heap Usage:'''     Total amount of the heap usage
+: '''SnapShot Cause:'''       Cause of snapshot (GC、DataDumpRequest、Interval）
+: '''GC Cause:'''             GC Cause List (see'''''*2''''')
 
-- Objects List
+;(*2) GC Cause List
+: '''System.gc():''' GC is explicitly invoked by the Java application.
+: '''FullGCAlot:''' A large number of the Old generation GC (FullGC) occurs.
+: '''ScavengeAlot:''' A large number of the Young generation GC (Scavenge GC) occurs.
+: '''Allocation Profiler:''' GC is explicitly invoked by Allocation Profiler.
+: '''JvmtiEnv ForceGarbageCollection:''' GC is explicitly invoked by JavaTM Virtual Machine Tool Interface (JVM TI).
+: '''No GC:''' No GC occurs.
+: '''Allocation Failure:''' GC is triggered due to the total heap is filled.
+: '''GCLocker Initiated GC:''' GC is triggered when a JNI Critical section is released.
+: '''Heap Inspection Initiated GC:''' GC is invoked by the heap inspection tool.
+: '''Heap Dump Initiated GC:''' GC is triggered by the heap dump.
+: '''Tenured Generation Full:''' Full GC is triggered due to the Old Heap (Old Generation) is filled. 
+: '''Permanent Generation Full:''' Full GC is triggered due to the Perm Heap (Permanent Generation) is filled. 
+: '''CMS Generation Full:''' Full GC is triggered due to the CMS Generation is filled.
+: '''CMS Initial Mark:''' GC required when a concurrent collection cycle is started.
+: '''CMS Final Remark:''' GC required when the concurrent remark phase is finished.
+: '''Old Generation Expanded On Last Scavenge:''' Full GC required when the Old Heap (Old Generation) is expanded  on last Scavenge GC.
+: '''Old Generation Too Full To Scavenge:''' Full GC required when the Old Heap (Old Generation) is too full during Scavenge GC.
+: '''Last ditch collection:''' GC required when the system is out of memory.
+: '''ILLEGAL VALUE - last gc cause - ILLEGAL VALUE:''' GC required when an illegal value occurred at the last GC.
+: '''unknown GCCause:''' GC required when an unknown GC cause occurred.
 
-  It displays all objects are allocated by heap memory when the snapshot 
-  is captured.
+;Heap Usage PieChart
+:It displays the heap usage per objects in a pie chart. The number of objects contains each Top 5 heap usage objects (set by the default ranking graph level) and the rest of objects as a group. 
+
+;Objects List
+:It displays all objects are allocated by heap memory when the snapshot is captured.
 
 ===Reference Relationship Tab===
+
 Reference Relationship Tab displays the reference relationships from 
 the specified object in its parent direction or its child direction.
 
@@ -301,27 +268,22 @@ The following preferences can be set.
   
 It allows you to export data to CSV in 2 data format as follows.
 
-- Heap Usage
-  ALL      - to export the heap usage per class from all snapshots of the 
-             source data file
-  Selected - to export the heap usage per class from Start snapshot to 
-             End snapshot specified by "Select Range"
+;Heap Usage
+: '''ALL:''' to export the heap usage per class from all snapshots of the source data file
+: '''Selected:''' to export the heap usage per class from Start snapshot to End snapshot specified by "Select Range"
 
-- GC Statistics
-  ALL      - to export the statistical information of the snapshots from 
-             all snapshots of the source data file
-  Selected - to export the statistical information of the snapshots from 
-             the Start snapshot to the End snapshot specified by "Select Range
+;GC Statistics
+: '''ALL:''' to export the statistical information of the snapshots from all snapshots of the source data file
+: '''Selected:''' to export the statistical information of the snapshots from the Start snapshot to the End snapshot specified by "Select Range
 
 The following is the example of the column names in each of the fields in 
 two data format.
 
-- Heap Usage
-  Tag, Name, YYYYMMDD hh:MM:ss_instances, YYYYMMDD hh:MM:ss_total size
+;Heap Usage
+:Tag, Name, YYYYMMDD hh:MM:ss_instances, YYYYMMDD hh:MM:ss_total size
 
-- GC Statistics
-  SnapShot Date, Full GC Count, Young GC Count, New Heap Usage, Old Heap 
-  Usage, Total Heap Size, GC Cause, GC Time
+;GC Statistics
+:SnapShot Date, Full GC Count, Young GC Count, New Heap Usage, Old Heap Usage, Total Heap Size, GC Cause, GC Time
 
 
 ==Filter==
