@@ -2,50 +2,25 @@
 
 ==Introduction==
 
-HeapStats FX Analyzer is one of offline tool for visualizing Java heap dump in 
-Java applications. HeapStats FX Analyzer analyzes Java heap dumps by parsing 
-the heapstats' snapshot file, showing graphical information of Java's garbage 
-collection (GC) and status of objects allocated in the heap. HeapStats FX 
-Analyzer also allows you to export the data in CSV (comma separated values) text 
-file format, which may be easily retrieved into a verity of applications 
-for further processing and analysis.
+HeapStats Analyzer (hereinafter Analyzer) is a visualizing tool for Java runtime information in Java applications. Analyzer views graphical information of Java's garbage collection (GC) and allocated objects in the heap. 
+Analyzer also allows you to export the data in CSV (comma separated values) text file format, which may be easily retrieved the status of your application by detailed processing and analysis.
 
 ==Start HeapStats Analyzer==
 
 ===Log Data Pane===
-------------------------------
 
-  a) Click the "LOG SELECT" button to display the "Open" popup window, 
-  in order to select the log file collected by the HeapStats Agent.
-
-  b) Select the log file (e.g. heapstats_log.csv) you want to display.
-  If you want to select more than one file, please press with the "shift"
-  or "ctrl" button on your keyboard when you choose the file.
-
-  c) Click the "Open" button to load data from files.
-
-  d) Select the Start and End snapshot of "Select Range". The End snapshot 
-  must be larger than the Start snapshot.
-
-  e) Click the "OK" button. It will take time to analyze if your data set is 
-  very large.
+* Click the "Log file" button to display the "Select log files" popup window, in order to select the log file collected by the HeapStats Agent (hereinafter Agent).
+* Select the log file (e.g. heapstats_log.csv) which you want to display.　If you select multiple files with pressing "shift" or "ctrl" key, Analyzer parses all files. 
+* Select a duration which you want to view log data by "Range".
+* Click the "OK" button to load log data. It will take time to analyze if your data set is very large.
 
 ===SnapShot Data Pane===
 
-  a) Click the "SELECT DATA" button to display the "Open" popup window, 
-  in order to select the data files created by the HeapStats Agent.
-
-  b) Select the data files (e.g. heapstat_snapshot.dat) you want to analyze.
-  If you want to select more than one file, please press with the "shift"
-  or "ctrl" button on your keyboard when you choose the file.
-
-  c) Click the "Open" button to load data from files.
-
-  d) Select the Start and End snapshot of "Select Range". The End snapshot 
-  must be larger than the Start snapshot.
-
-  e) Click the "OK" button. It will take time to analyze if your data set is 
-  very large.
+* Click the "SnapShot" button to display the "Select SnapShot files" popup window, in order to select the data files created by Agent.
+* Select the data files (e.g. heapstat_snapshot.dat) you want to analyze. If you select multiple files with pressing "shift" or "ctrl" key, Analyzer parses all files like log data.
+* Select a duration which you want to view log data by "Range".
+* Choose either "HeapSize" or "instance" to select the data format of the histogram and timeline of SnapShot by "DataFormat" radio botton.
+* Click the "OK" button to load snapshot data. It will take time to analyze if your data set is very large.
 
 ===Thread Recorder Pane===
 
