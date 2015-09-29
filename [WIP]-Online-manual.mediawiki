@@ -33,54 +33,58 @@ Analyzer also allows you to export the data in CSV (comma separated values) text
 Resource Data Tab displays the logs from HeapStats Agent on the specified
 range of snapshots.
 
-- Java CPU
+* Java CPU
 
-  It displays the following information graphically.
-  
-    user          CPU time spent by the process to execute user-written code
-    system        CPU time spent by the process to execute system call
+It displays the following information graphically.(The same hereinafter.)
 
-- System CPU
+ user          CPU time spent by the process to execute user-written code
+ system        CPU time spent by the process to execute system call
 
-  It displays the following information graphically.
-  
-    user          CPU time spent on entire system executing user-written code
-    nice          CPU time spent on entire system executing user-written code
-                   which in low priority
-    idle          Idle CPU usage of entire system
-    I/O           I/O usage of entire system
-    irq           IRQ(Interrupt ReQuest) usage of entire system
-    softirq       Software IRQ usage of entire system
-    steal         CPU steal usage being used by the virtual machines
-    guest         CPU usage being used for virtual guest
+* System CPU
 
-- Java Memory
+ user          CPU time spent on entire system executing user-written code
+ nice          CPU time spent on entire system executing user-written code
+               which in low priority
+ idle          Idle CPU usage of entire system
+ I/O wait      I/O usage of entire system
+ IRQ           IRQ(Interrupt ReQuest) usage of entire system
+ soft IRQ      Software IRQ usage of entire system
+ steal         CPU steal usage being used by the virtual machines
+ guest         CPU usage being used for virtual guest
 
-  It displays the following information graphically.
-  
-    RSS(KB)    The number of pages which are currently being used
-    VSZ(KB)    Total size of memory the process occupies in virtual memory
+* Java Memory
 
-- Threads
+ RSS(KB)    The number of pages which are currently being used
+ VSZ(KB)    Total size of memory the process occupies in virtual memory
 
-  It displays the following information graphically.
-  
-    threads       The number of threads currently executing in Java application
-    monitor       The count of monitor have been executed to avoid race 
-                   conditions in Java application
-    safepoints    Total count for which application threads were stopped
-    safepointtime Total time(msec) for which application threads were stopped
+* Threads
 
-- Process reports
+The number of threads currently executing in Java application.
 
-  It displays the following information in table format.
+* Safepoint Count
 
-    CPU average       The average CPU usage
-    CPU peak          The peak CPU usage
-    VSZ average(KB)   The average virtual memory usage
-    VSZ peak(KB)      The peak virtual memory usage
-    RSS average(KB)   The average physical memory usage
-    RSS peak(KB)      The peak physical memory usage
+Total count for which application threads were stopped.
+
+* Safepoint Time
+
+Total time(msec) for which application threads were stopped.
+
+* Monitor Contention
+
+The count of monitor have been executed to avoid race conditions in Java application
+
+* Table
+
+Process reports which show the average and peak.
+
+ Average of CPU usage     The average CPU usage
+ Peak of CPU usage        The peak CPU usage
+ Average of VSZ           The average virtual memory usage
+ Peak of VSZ              The peak virtual memory usage
+ Average of RSS           The average physical memory usage
+ Peak of RSS              The peak physical memory usage
+ Average of live threads  The average live threads.
+ Peak of live threads     The peak live threads.
 
 
 ===Log Detail Data Tab===
