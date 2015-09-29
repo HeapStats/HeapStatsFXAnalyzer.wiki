@@ -30,8 +30,7 @@ Analyzer also allows you to export the data in CSV (comma separated values) text
 
 ===Resource Data Tab===
 
-Resource Data Tab displays the logs from HeapStats Agent on the specified
-range of snapshots.
+Resource Data Tab displays the logs from Agent on the specified range of snapshots.
 
 * Java CPU
 
@@ -59,19 +58,19 @@ It displays the following information graphically.(The same hereinafter.)
 
 * Threads
 
-The number of threads currently executing in Java application.
+ The number of threads currently executing in Java application
 
 * Safepoint Count
 
-Total count for which application threads were stopped.
+ Total count for which application threads were stopped
 
 * Safepoint Time
 
-Total time(msec) for which application threads were stopped.
+ Total time(msec) for which application threads were stopped
 
 * Monitor Contention
 
-The count of monitor have been executed to avoid race conditions in Java application
+ The count of monitor have been executed to avoid race conditions in Java application
 
 * Table
 
@@ -83,8 +82,8 @@ Process reports which show the average and peak.
  Peak of VSZ              The peak virtual memory usage
  Average of RSS           The average physical memory usage
  Peak of RSS              The peak physical memory usage
- Average of live threads  The average live threads.
- Peak of live threads     The peak live threads.
+ Average of live threads  The average live threads
+ Peak of live threads     The peak live threads
 
 
 ===Log Detail Data Tab===
