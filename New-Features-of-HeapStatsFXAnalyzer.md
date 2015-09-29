@@ -41,11 +41,26 @@ JVMLive provides four features:
 
 2. Access JMX MBean through JConsole
  * Click process in JVM list view, then details will be shown at right table view.
- * Click JMX remote address.
-  * If JVMLive works on JDK (not JRE), JVMLive will lookup JConsole and will invoke it with JMX remote address.
+ * Click JMX URL.
+  * If JVMLive works on JDK (not JRE), JVMLive will lookup JConsole and will invoke it with JMX URL.
 
 3. Access/Change configurations/operations at HeapStats 2.0 agent on live.
  * Click process in JVM list view.
  * Click HeapStats version string.
+ * JMX dialog will be shown:
+    * "Invoke resource log" button will sent request for taking resource log.
+    * "Invoke log archive" button will sent request for taking log archive.
+    * "Invoke SnapShot" button will sent request for taking SnapShot.
+    * "Get resource log" button can save current resource log as local file.
+    * "Get SnapShot" button can save current SnapShot file as local file.
+ * "Current configuration" table shows current setting of HeapStats agent. If you change value(s) in it and push "Commit" button, it will apply to remote HeapStats agent.
 
 4. Detect JVM crash on time (OracleJDK only)
+
+ This feature works for OracleJDK with java options as below:
+```
+-XX:+TransmitErrorReport
+-XX:ErrorReportServer=<address>:<port (4711 by default)>
+```
+ If java process crashes with hs_err log, JVMLive can catch them and show error dialog.
+ Error information is added Crash history table view, and you can save their hs_err log to local file.
