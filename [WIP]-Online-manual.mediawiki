@@ -24,7 +24,11 @@ Analyzer also allows you to export the data in CSV (comma separated values) text
 
 ===Thread Recorder Pane===
 
+TBD
+
 ===JVMLive Pane===
+
+TBD
 
 ==Log Data Pane==
 
@@ -88,14 +92,13 @@ Process reports which show the average and peak.
 
 ===Log Detail Data Tab===
 
-Log Detail Data Tab displays the information from the fault analysis-related
-archive file, which collected and compiled by the HeapStats Agent. The file was 
-sorted the oldest dated events on top and latest at the bottom. There is no 
-information to display in the view, if the archive file is not collected.
-Click the "..." button to display the detail in the textarea. It is able to 
-cut, copy and paste text in the textarea.
+Log Detail Data Tab displays the information from the fault analysis-related archive file, which collected and compiled by HeapStats Agent. The file was sorted the oldest dated events on top and latest at the bottom. 
+If the archive file is not collected, the view does not display any information.
 
-  It displays the following information in table format.
+Select the time which you want to confirm the information by "Archive Time".
+Then, select "File Date" to display the detail in the bottom textarea.
+
+It displays the following information in table format.
 
     FileName        The name of current archive file displayed
     envInfo.txt     JVM environmental information & kernel/libc information 
