@@ -101,22 +101,22 @@ Then, select "File Date" to display the detail in the bottom textarea as the fol
 :'''ThreadDump:'''      Thread dump data(only display deadlock detected by LogTrigger)
 
 ;(*1) Parameter list of "envInfo.txt" 
-:'''CollectionDate:''' Date of collected information(format: "yyyyMMDD HH:mm:ss")
-:'''LogTrigger:''' Trigger of collected logs(fault occurred/signal caught/deadlock detected)
-:'''VmVersion:''' Version information of virtual machine
-:'''OsRelease:''' OS Release Information
-:'''LibCVersion:''' Version information of libc
-:'''LibCRelease:''' Release Information of libc
-:'''VmName:''' Name of virtual machine
-:'''ClassPath:''' Path of class
-:'''EndorsedPath:''' Endorsed ClassPath
-:'''JavaVersion:''' Version information of Java
-:'''JavaHome:''' Path of JAVA_HOME
-:'''BootClassPath:''' Path of BootClassPath
-:'''VmArgs:''' Startup arguments for virtual machine
-:'''VmFlags:''' Startup flag for virtual machine
-:'''JavaCmd:''' Java Command-line options
-:'''VmTime:''' Startup time of virtual machine(msec)
+:'''CollectionDate:'''  Date of collected information(format: "yyyyMMDD HH:mm:ss")
+:'''LogTrigger:'''      Trigger of collected logs(fault occurred/signal caught/deadlock detected)
+:'''VmVersion:'''       Version information of virtual machine
+:'''OsRelease:'''       OS Release Information
+:'''LibCVersion:'''     Version information of libc
+:'''LibCRelease:'''     Release Information of libc
+:'''VmName:'''          Name of virtual machine
+:'''ClassPath:'''       Path of class
+:'''EndorsedPath:'''    Endorsed ClassPath
+:'''JavaVersion:'''     Version information of Java
+:'''JavaHome:'''        Path of JAVA_HOME
+:'''BootClassPath:'''   Path of BootClassPath
+:'''VmArgs:'''          Startup arguments for virtual machine
+:'''VmFlags:'''         Startup flag for virtual machine
+:'''JavaCmd:'''         Java Command-line options
+:'''VmTime:'''          Startup time of virtual machine(msec)
 
 
 ==Snapshot Tab==
@@ -142,20 +142,20 @@ These table and graphs show information as the following.
 : The usage of Metaspace (JDK8 or later) or Permanent generation (JDK7 or older).
 
 ; Table
-: '''SnapShot Count:''' 
-: '''GC Count:''' Total GC Count (Full: Full GC Count, Young: Scavenge GC Count)
-: '''Latest Java heap usage:'''
-: '''Latest Metaspace usage:'''
-: '''Maximum GC Time:'''
-: '''Max SnapShot size:'''
-: '''Max entry count:'''
+: '''SnapShot Count:'''          Amount of taken snapshots.
+: '''GC Count:'''                Total GC Count (Full: Full GC Count, Young: Scavenge GC Count)
+: '''Latest Java heap usage:'''  The latest heap usage of loaded snapshot.
+: '''Latest Metaspace usage:'''  The latest metaspace usage of loaded snapshot.
+: '''Maximum GC Time:'''         Maximum time of all GC.
+: '''Max SnapShot size:''':white_check_mark: 
+: '''Max entry count:''':white_check_mark: 
 
-===Delta Data Tab===
+===Histogram Tab===
 
-Delta Data Tab displays the amount of heap memory in use on the specified 
+Histogram Tab displays the delta data of heap memory in use on the specified 
 range of snapshots.
 
-- Delta Rank LineChart
+;LineChart
 
   It displays the amount be listed in descending order of the differences 
   between the heap usage per objects for the specified snapshots.
@@ -243,24 +243,21 @@ These graphs display the following information.
 ;Objects List
 :It displays all objects are allocated by heap memory when the snapshot is captured.
 
-===Reference Relationship Tab===
+===Reference Tree Tab===
 
-Reference Relationship Tab displays the reference relationships from 
+Reference Tree Tab displays the reference relationships from 
 the specified object in its parent direction or its child direction.
 
 To display a red ellipsoidal object on this screen, we must select one 
-object from the Objects List in DeltaData Tab or in SnapShot Data Tab, 
-and double-click it. To expand the reference relationships from the red 
+object from the Objects List in SnapShot Data Tab, and double-click it.
+To expand the reference relationships from the red 
 ellipsoidal object or the rectangular objects, we must click them.
 
-We can set up the display preferences about the Reference Relationships 
-Tab on this screen.
+We can set up the display preferences on this screen as bellow.
 
-The following preferences can be set.
-- Direction of Reference: It can turn the direction in which referenced 
-  from the red ellipse, parent direction or child direction.
-- Sort: It can sort the objects in the number of instances order or heap usage order.
-- Ranking: It can filter the number of objects which are expanded in a single click.
+* Direction of Reference: It can turn the direction in which referenced from the red ellipse, parent direction or child direction.
+* Sort: It can sort the objects in the number of instances order or heap usage order.
+* Ranking: It can filter the number of objects which are expanded in a single click.
 
 ==Thread Recorder Pane==
 
