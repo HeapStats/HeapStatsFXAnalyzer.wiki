@@ -87,9 +87,7 @@ Log Detail Data Tab displays the information from the fault analysis-related arc
 If the archive file is not collected, the view does not display any information.
 
 Select the time which you want to confirm the information by "Archive Time".
-Then, select "File Date" to display the detail in the bottom textarea.
-
-It displays the following information in table format.
+Then, select "File Date" to display the detail in the bottom textarea as the following.
 
 ;File Date
 :'''FileName:'''        The name of current archive file displayed
@@ -126,27 +124,31 @@ It displays the following information in table format.
 ===Summary Data Tab===
 
 Summary Data Tab displays statistical information on the specified range of snapshots.
+These table and graphs show information as the following.
 
-If you click the graph region, then a white vertical line appears at the
-clicked GC Time. In addition, a white vertical line also appears on the
-other graphs(Statistics Chart, Delta Rank LineChart, and Heap Usage
-StackedAreaChart) at the same GC Time, and Heap Usage PieChart is redrawn
-at the same GC Time.
+;Java Heap
+: '''Young:''' Usage heap of Young generation (a.k.a New generation)
+: '''Old:''' Usage heap of Old generation (a.k.a Tenure generation)
+: '''Free:''' Free heap (Total heap - Young - Old)
+: * You can change the stacked order by property (heaporder_bottom_young, see heapstats.properties file).
 
-;Statistics Chart
-:Total Heap Size (KB)
-:New Heap Usage (KB)
-:Old Heap Usage (KB)
-:GC Time (msec)
+;Instances
+: Total amount of instances of live objects
 
-- Summary
+;GC Time
+: Time of occurred GC (either Full GC or Scavenge GC) (msec)
 
-  It displays the following information in table format.
+; Metaspace
+: The usage of Metaspace (JDK8 or later) or Permanent generation (JDK7 or older).
 
-  - SnapShot Count
-  - GC Count (Full GC Count (Full), Scavenge GC Count (Young))
-  - Minimum GC Time (msec)
-  - Maximum GC Time (msec)
+; Table
+: '''SnapShot Count:''' 
+: '''GC Count:''' Total GC Count (Full: Full GC Count, Young: Scavenge GC Count)
+: '''Latest Java heap usage:'''
+: '''Latest Metaspace usage:'''
+: '''Maximum GC Time:'''
+: '''Max SnapShot size:'''
+: '''Max entry count:'''
 
 ===Delta Data Tab===
 
