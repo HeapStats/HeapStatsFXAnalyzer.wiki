@@ -4,58 +4,77 @@
 
 ===Thread Recorder Pane===
 
-TBD
+# Select "Thread Recorder" tab.
+# Click "File" button and choose thread recorder file (*.htr) .
+# Select time range.
+# Click "OK" button.
 
 ===JVMLive Pane===
 
-  a) You should open port(s) at firewall on your OS.
-
-* JDP
-** Multicast address: -Dcom.sun.management.jdp.address : default value is 224.0.23.178
-** Port number: -Dcom.sun.management.jdp.port : default value is 7095
-* Error report server
-** Port number: -Derrorreport.server.port : default value is 4711
-
-  b) Select JVMLive tab.
+# You should open port(s) at firewall on your OS.
+#* JDP
+#** Multicast address: -Dcom.sun.management.jdp.address : default value is 224.0.23.178
+#** Port number: -Dcom.sun.management.jdp.port : default value is 7095
+#* Error report server
+#** Port number: -Derrorreport.server.port : default value is 4711
+# Select JVMLive tab.
 
 
 ==Thread Recorder Pane==
 
-TBD
+Thread Recorder tab shows Thread event data with timeline.
+
+* You can choose timeline with slider control. The control shows selected timeline with green area and label string.
+* Meanings of timeline color:
+** darkorange: Running
+** fuchsia: Monitor wait
+** limegreen: Monitor contention
+** lightskyblue: Sleep
+** mediumpurple: Park (Lock of sun.misc.Unpark)
+** gold: File write
+** forestgreen: File read
+** orangered: Socket write
+** olive: Socket read
+** darkgray: Fusion event
+*** If event(s) is too short to show, Thread Recorder fuse them and set to this color.
+* CheckBox in left column is switch whether showing timeline.
+** If you want to review a part of threads, you can check and sort them.
+** This table view is sortable. So you can move threads which you checked to above when you click table column header.
+
 
 
 ==JVMLive Pane==
 
 JVMLive provides four features:
 
-1. Lookup JVMs through JDP (Java Discovery Protocol)
-* JVMLive catches JDP multicast packets. If java processes which are set JDP appear on network, JVMLive lists them to "JVM list" view.
-* If you want to active JDP, you have to add Java options as below:
+# Lookup JVMs through JDP (Java Discovery Protocol)
+#* JVMLive catches JDP multicast packets. If java processes which are set JDP appear on network, JVMLive lists them to "JVM list" view.
+#* If you want to active JDP, you have to add Java options as below
 ```
 -Dcom.sun.management.jmxremote.port=<JMX port>
 -Dcom.sun.management.jmxremote.authenticate=<true|false>
 -Dcom.sun.management.jmxremote.ssl=<true|false>
 -Dcom.sun.management.jmxremote.autodiscovery=true
 ```
- * JDP packet will be sent at regular intervals. If JDP packet is stopped, color of process in JVM list view changes to orange.
+#* JDP packet will be sent at regular intervals. If JDP packet is stopped, color of process in JVM list view changes to orange.
 
-2. Access JMX MBean through JConsole
-* Click process in JVM list view, then details will be shown at right table view.
-* Click JMX URL.
-** If JVMLive works on JDK (not JRE), JVMLive will lookup JConsole and will invoke it with JMX URL.
+# Access JMX MBean through JConsole
+#* Click process in JVM list view, then details will be shown at right table view.
+#* Click JMX URL.
+#** If JVMLive works on JDK (not JRE), JVMLive will lookup JConsole and will invoke it with JMX URL.
 
-3. Access/Change configurations/operations at HeapStats 2.0 agent on live.
-* Click process in JVM list view.
-* Click HeapStats version string.
-* JMX dialog will be shown:
-** "Invoke resource log" button will sent request for taking resource log.
-** "Invoke log archive" button will sent request for taking log archive.
-** "Invoke SnapShot" button will sent request for taking SnapShot.
-** "Get resource log" button can save current resource log as local file.
-** "Get SnapShot" button can save current SnapShot file as local file.
-* "Current configuration" table shows current setting of HeapStats agent. If you change value(s) in it and push "Commit" button, it will apply to remote HeapStats agent.
+# Access/Change configurations/operations at HeapStats 2.0 agent on live.
+#* Click process in JVM list view.
+#* Click HeapStats version string.
+#* JMX dialog will be shown:
+#** "Invoke resource log" button will sent request for taking resource log.
+#** "Invoke log archive" button will sent request for taking log archive.
+#** "Invoke SnapShot" button will sent request for taking SnapShot.
+#** "Get resource log" button can save current resource log as local file.
+#** "Get SnapShot" button can save current SnapShot file as local file.
+#* "Current configuration" table shows current setting of HeapStats agent. If you change value(s) in it and push "Commit" button, it will apply to remote HeapStats agent.
 
-4. Detect JVM crash on time (OracleJDK only)
+# Detect JVM crash on time (OracleJDK only)
 
 This feature works for OracleJDK with java options as below:
 ```
