@@ -119,9 +119,9 @@ Then, select "File Date" to display the detail in the bottom textarea as the fol
 :'''VmTime:'''          Startup time of virtual machine(msec)
 
 
-==Snapshot Tab==
+==Snapshot Tab(:no_good:)==
 
-===Summary Data Tab===
+===Summary Data Tab( :white_check_mark: )===
 
 Summary Data Tab displays statistical information on the specified range of snapshots.
 These table and graphs show information as the following.
@@ -150,7 +150,7 @@ These table and graphs show information as the following.
 : '''Max SnapShot size:''':white_check_mark: 
 : '''Max entry count:''':white_check_mark: 
 
-===Histogram Tab===
+===Histogram Tab(:no_good:)===
 
 Histogram Tab displays the delta data of heap memory in use on the specified 
 range of snapshots.
@@ -199,7 +199,7 @@ other graphs(Statistics Chart, Delta Rank LineChart, and Heap Usage
 StackedAreaChart) at the same GC Time, and Heap Usage PieChart is redrawn
 at the same GC Time.
 
-===SnapShot Data Tab===
+===SnapShot Data Tab(:no_good:)===
 
 SnapShot Data Tab displays the information of the specified snapshot.
 The data for the initial display is provided as the oldest snapshot from 
@@ -261,11 +261,15 @@ This tab provides the following display preferences on this screen.
 
 ==Thread Recorder Pane==
 
+* TBD
+
 ==JVMLive Pane==
 
+* TBD
+
 ==Write to CSV==
-  
-It allows you to export data to CSV in 2 data format as follows.
+
+"Option -> Write to CSV" button on menu bar allows you to export CSV in two data formats as below.
 
 ;Heap Usage
 : '''ALL:''' to export the heap usage per class from all snapshots of the source data file
@@ -275,8 +279,7 @@ It allows you to export data to CSV in 2 data format as follows.
 : '''ALL:''' to export the statistical information of the snapshots from all snapshots of the source data file
 : '''Selected:''' to export the statistical information of the snapshots from the Start snapshot to the End snapshot specified by "Select Range
 
-The following is the example of the column names in each of the fields in 
-two data format.
+The following is the example of the column names in each of the fields in two data format.
 
 ;Heap Usage
 :Tag, Name, YYYYMMDD hh:MM:ss_instances, YYYYMMDD hh:MM:ss_total size
@@ -284,109 +287,90 @@ two data format.
 ;GC Statistics
 :SnapShot Date, Full GC Count, Young GC Count, New Heap Usage, Old Heap Usage, Total Heap Size, GC Cause, GC Time
 
+==Filter( :white_check_mark: )==
 
-==Filter==
-
-You can limit the number of classes in a view by using a filter option 
-from the "Delta Data Tab".
-
-There are two types of filters: "Class Filter" is to remove the specified 
-package name of class, "Class Search" is to select the classes.
+You can limit the number of classes in a view by using a filter option from the "Histogram Tab".
+There are two types of filters: "Exclude Filter" is to remove the specified package name of class, "Class Search" is to select the classes.
 
 The filter settings will be in effect at the followings area.
 
-- Delta Data Tab
-- SnapShot Data Tab
-- Write to CSV
+* Histogram Tab
+* SnapShot Data Tab
+* Write to CSV
 
-===Class Filter===
+===Exclude Filter===
 
-Class Filter remove (ignore) the specified package name of the class as follows.
+Exlude Filter remove (ignore) the specified package name of the class as follows.
 
-  a) Define the packages and their related classes as a XML file (see *2),
-  before you apply a filter.
-  
-  b) Click the "Add Filter" to select the XML file.
-  
-  c) Select the XML file and click the "OK" button to load the file. 
-  
-  d) To filter for specific filter names, use the check box list at 
-  "Exclude" row. The list displays all filter names that are defined in 
-  the selected XML file.
-  
-  e) Click the "OK" button to apply the filter settings to take effect.
-  
-  f) Click the "Clear" button, if you want to disable the filter settings. 
-     
-  *2 The following is an example of XML file for Class Filter.
+# Define the packages and their related classes as a XML file (see '''''*3'''''), before you apply a filter.
+# Click the "Add Filter" to select the XML file.
+# Select the XML file and click the "OK" button to load the file. 
+# To filter for specific filter names, use the check box list at "Hide" row. The list displays all filter names that are defined in the selected XML file.
+# Click the "OK" button to apply the filter settings to take effect.
+# Click the "Clear" button, if you want to disable the filter settings.
 
- -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-  <?xml version="1.0" encoding="UTF-8"?>
-  
-  <filters>
-    <filter name="[FilterName]">    <- define an unique name to display in the Filter Name list.
-      <visible>true</visible>       <- true : allow to remove
-      <classes>
-        <name>java/io/File</name>   <- define the classpath (see *3)
-      </classes>
-    </filter>
-  </filters>
- -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-  *3 Class path entries can contain with an asterisk (*) wildcard. 
-     The wildcard is available for multiple path entries.
+'''''(*3)''''' The following is an example of XML file for Class Filter.
+
+ <nowiki>
+ <?xml version="1.0" encoding="UTF-8"?>
+ 
+ <filters>
+   <filter name="[FilterName]">    <- define an unique name to display in the Filter Name list.
+     <visible>true</visible>       <- true : allow to remove
+     <classes>
+       <name>java/io/File</name>   <- define the classpath (see '''''*4''''')
+     </classes>
+   </filter>
+ </filters></nowiki>
+
+'''''(*4)''''' Class path entries can contain with an asterisk (*) wildcard. 
+The wildcard is available for multiple path entries.
 
 ===Class Search===
 
 Class Search selects the classes to limit the view.
 
-  a) Enter the part or the whole of classpath, then a list below the 
-  textfield displays the results of the classpath are found from all 
-  objects.
+# Enter the part or the whole of classpath, then a list below the textfield displays the results of the classpath are found from all objects.
+# Select the classpath form the list. If you want to select more than one classpath, please press with the "shift" or "ctrl" button on your keyboard when you choose the classpath.
+# Click "OK" button to apply the filter settings to take effect.
+# Click the "Clear" button, if you want to disable the filter settings. 
 
-  b) Select the classpath form the list. If you want to select more than 
-  one classpath, please press with the "shift" or "ctrl" button on your 
-  keyboard when you choose the classpath.
-  
-  c) Click "OK" button to apply the filter settings to take effect.
-  
-  d) Click the "Clear" button, if you want to disable the filter settings. 
-    
+
 ==Language==
 
-HeapStats Analyzer supports two languages for display in English or Japanese.
+Analyzer supports two languages for display in English or Japanese.
 You can specify the following argument in the "heapstats.properties" property.
 "en" is set the default language to English. "ja" is set the default language
 to Japanese.
 
-  English : language=en
-  Japanese: language=ja
+ English : language=en
+ Japanese: language=ja
+
 
 ==Setting style of Class Path==
 
-You can specify the style of class path to Java type signatures, instead 
-of the package names using their fully-qualified-class-name (FQCN).
-To set the style of class path to Java type signatures, specify the value 
-of the following argument to "true" in the "heapstats.properties" property.
+You can specify the style of class path to Java type signatures, instead of the package names using their fully-qualified-class-name (FQCN).
+To set the style of class path to Java type signatures, specify the value of the following argument to "true" in the "heapstats.properties" property.
 
-  replace=true
+ replace=true
 
-The following table summarizers the encoding for the Java type signatures,
-which is the specification of the JNI. 
+The following table summarizes the encoding for the Java type signatures, which is the specification of the JNI. 
   
---------------------------------------------------------
-  Type Signature                Java Type
---------------------------------------------------------
-  B                             byte 
-  C                             char 
-  I                             int 
-  S                             short 
-  J                             long 
-  D                             double 
-  F                             float 
-  V                             void
-  Z                             boolean 
-  L fully-qualified-class;      fully-qualified-class
-  [ type                        type[] 
-  /                             .
---------------------------------------------------------
-See <http://download.oracle.com/javase/6/docs/technotes/guides/jni/spec/types.html#wp16432> for more information.
+ --------------------------------------------------------
+   Type Signature                Java Type
+ --------------------------------------------------------
+   B                             byte 
+   C                             char 
+   I                             int 
+   S                             short 
+   J                             long 
+   D                             double 
+   F                             float 
+   V                             void
+   Z                             boolean 
+   L fully-qualified-class;      fully-qualified-class
+   [ type                        type[] 
+   /                             .
+ --------------------------------------------------------
+
+See http://download.oracle.com/javase/6/docs/technotes/guides/jni/spec/types.html#wp16432 for more information.
