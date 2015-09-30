@@ -373,4 +373,4 @@ The following table summarizes the encoding for the Java type signatures, which 
    /                             .
  --------------------------------------------------------
 
-See http://download.oracle.com/javase/6/docs/technotes/guides/jni/spec/types.html#wp16432 for more information.
+See [http://download.oracle.com/javase/6/docs/technotes/guides/jni/spec/types.html#wp164342 Oracle's document] for more information.
