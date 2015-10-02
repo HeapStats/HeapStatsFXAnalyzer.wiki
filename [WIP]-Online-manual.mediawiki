@@ -264,9 +264,9 @@ ellipsoidal object or the rectangular objects, we must click them.
 
 This tab provides the following display preferences on this screen.
 
-* Direction of Reference: It can turn the direction in which referenced from the red ellipse, parent direction or child direction.
-* Sort: It can sort the objects in the number of instances order or heap usage order.
-* Ranking: It can filter the number of objects which are expanded in a single click.
+* '''Direction of Reference:''' It can turn the direction in which referenced from the red ellipse, parent direction or child direction.
+* '''Sort:''' It can sort the objects in the number of instances order or heap usage order.
+* '''Ranking:''' It can filter the number of objects which are expanded in a single click.
 
 
 ==Thread Recorder Pane( :white_check_mark: )==
