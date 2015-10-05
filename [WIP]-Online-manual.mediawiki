@@ -208,21 +208,24 @@ other graphs(Statistics Chart, Delta Rank LineChart, and Heap Usage
 StackedAreaChart) at the same GC Time, and Heap Usage PieChart is redrawn
 at the same GC Time.
 
-===SnapShot Data Tab(:no_good:)===
+===SnapShot Data Tab===
 
 SnapShot Data Tab displays the information of the specified snapshot.
 The data for the initial display is provided as the oldest snapshot from 
-the source data file. To display a specified snapshot, you can click on 
-any snapshot from the "Heap Usage StackedAreaChart" of "Delta Data Tab".
+the source data file. To display a snapshot of the specified time which
+you want to see, you can select by the drop-down list on top-left.
 
 These graphs display the following information.
 
 ;SnapShot Information
-: '''Date:'''                 Date of the snapshot
-: '''Entries:'''              Total number of the entries
-: '''Total Heap Usage:'''     Total amount of the heap usage
-: '''SnapShot Cause:'''       Cause of snapshot (GC、DataDumpRequest、Interval）
-: '''GC Cause:'''             GC Cause List (see'''''*2''''')
+: '''Date:'''                     Date of the snapshot
+: '''Entries:'''                  Total number of the entries
+: '''Instances:'''                Total number of the instances
+: '''Total Java Heap Usage:'''    Total amount of the java heap usage
+: '''Total Metaspace Usage:'''    Total amount of the metaspace usage
+: '''SnapShot Cause:'''           Cause of snapshot (GC、DataDumpRequest、Interval）
+: '''GC Cause:'''                 GC Cause List (see'''''*2''''')
+: '''GC time:'''                  GC time which occurred when this snapshot have taken
 
 ;(*2) GC Cause List
 : '''System.gc():''' GC is explicitly invoked by the Java application.
@@ -247,7 +250,7 @@ These graphs display the following information.
 : '''unknown GCCause:''' GC required when an unknown GC cause occurred.
 
 ;Heap Usage PieChart
-:It displays the heap usage per objects in a pie chart. The number of objects contains each Top 5 heap usage objects (set by the default ranking graph level) and the rest of objects as a group. 
+:It displays the heap usage per objects in a pie chart. The number of objects contains each Top 5 heap usage objects (set by the default ranking graph level) and the rest of objects as a group (Others). 
 
 ;Objects List
 :It displays all objects are allocated by heap memory when the snapshot is captured.
