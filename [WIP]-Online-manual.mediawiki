@@ -19,7 +19,7 @@ Analyzer also allows you to export the data in CSV (comma separated values) text
 # Click the "SnapShot" button to display the "Select SnapShot files" popup window, in order to select the data files created by Agent.
 # Select the data files (e.g. heapstat_snapshot.dat) you want to analyze. If you select multiple files with pressing "shift" or "ctrl" key, Analyzer parses all files like log data.
 # Select a duration which you want to view log data by "Range".
-# Choose either "HeapSize" or "instance" to select the data format of the histogram and timeline of SnapShot by "DataFormat" radio botton.
+# Select either "HeapSize" or "Instance" at "DataFormat" radio button, to select the data format of "Histogram Tab" and "SnapShot Data Tab".
 # Click the "OK" button to load snapshot data. It will take time to analyze if your data set is very large.
 
 ===Thread Recorder Pane===
@@ -45,6 +45,8 @@ Analyzer also allows you to export the data in CSV (comma separated values) text
 
 Resource Data Tab displays the logs from Agent on the specified range of snapshots.
 These graphs display the following information.
+
+'''Note:''' If you loaded snapshot which include result of multiple java processes, all graphs display yellow vertical lines to point the time when java processes restarted.
 
 ; Java CPU
 : '''user:'''         CPU time spent by the process to execute user-written code
@@ -90,6 +92,7 @@ These graphs display the following information.
 : '''Average of live threads:'''  The average live threads
 : '''Peak of live threads:'''     The peak live threads
 
+
 ===Log Detail Data Tab===
 
 Log Detail Data Tab displays the information from the fault analysis-related archive file, which collected and compiled by HeapStats Agent. The file was sorted the oldest dated events on top and latest at the bottom. 
@@ -128,9 +131,9 @@ Then, select "File Date" to display the detail in the bottom textarea as the fol
 :'''VmTime:'''          Startup time of virtual machine(msec)
 
 
-==Snapshot Tab(:no_good:)==
+==Snapshot Tab==
 
-===Summary Data Tab( :white_check_mark: )===
+===Summary Data Tab===
 
 Summary Data Tab displays statistical information on the specified range of snapshots.
 These table and graphs show information as the following.
@@ -139,7 +142,7 @@ These table and graphs show information as the following.
 : '''Young:''' Usage heap of Young generation (a.k.a New generation)
 : '''Old:''' Usage heap of Old generation (a.k.a Tenure generation)
 : '''Free:''' Free heap (Total heap - Young - Old)
-: * You can change the stacked order by property (heaporder_bottom_young, see heapstats.properties file).
+: '''Note:''' You can change the stacked order by property (heaporder_bottom_young, see heapstats.properties file).
 
 ;Instances
 : Total amount of instances of live objects
@@ -151,62 +154,27 @@ These table and graphs show information as the following.
 : The usage of Metaspace (JDK8 or later) or Permanent generation (JDK7 or older).
 
 ; Table
-: '''SnapShot Count:'''          Amount of taken snapshots.
+: '''SnapShot Count:'''          Amount of taken snapshots
 : '''GC Count:'''                Total GC Count (Full: Full GC Count, Young: Scavenge GC Count)
-: '''Latest Java heap usage:'''  The latest heap usage of loaded snapshot.
-: '''Latest Metaspace usage:'''  The latest metaspace usage of loaded snapshot.
-: '''Maximum GC Time:'''         Maximum time of all GC.
-: '''Max SnapShot size:''':white_check_mark: 
-: '''Max entry count:''':white_check_mark: 
+: '''Latest Java heap usage:'''  The latest heap usage of loaded snapshot
+: '''Latest Metaspace usage:'''  The latest metaspace usage of loaded snapshot
+: '''Maximum GC Time:'''         Maximum time of all GC
+: '''Max SnapShot size:'''       Maximum size of snapshots
+: '''Max entry count:''':        Maximum count of entries 
 
-===Histogram Tab(:no_good:)===
+===Histogram Tab===
 
-Histogram Tab displays the delta data of heap memory in use on the specified 
-range of snapshots.
+Histogram Tab displays the delta data of heap memory in use on the specified range of snapshots.
 
-;LineChart
+;StackedAreaChart (Heap memory information)
+: It displays cumulative totals of heap usage per objects for the specified snapshots.
+: The number of objects contains each Top 5 heap usage objects (set by the default ranking graph level) and the rest of objects as a group. To change the numbers of objects, you can set up the ranking graph level from the "Option" menu.
+: If you select "HeapSize" at "Data Format" radio button, it displays the heap memory used in descending order.
+: If you select "Instance" at "Data Format" radio button, it displays the total number of instances in descending order.
+: '''Note:''' If you loaded snapshot which include result of multiple java processes, it displays yellow vertical lines to point the time when java processes restarted.
 
-  It displays the amount be listed in descending order of the differences 
-  between the heap usage per objects for the specified snapshots.
-
-  If "size" is indicated in () of the Chart title, it displays the 
-  differences between the heap usage.
-
-  If "instances" is indicated in () of the Chart title, it displays the 
-  differences between the total number of instances.
-
-- Heap Usage StackedAreaChart
-
-  It displays cumulated totals of heap usage per objects for the specified
-  snapshots.
-
-  The number of objects contains each Top 5 heap usage objects (set by the
-  default ranking graph level) and the rest of objects as a group. 
-
-  To change the numbers of objects, you can set up the ranking graph level 
-  from the "Option" menu.
-
-  If "size" is indicated in () of the Chart title, it displays the heap 
-  memory used in descending order.
-
-  If "instances" is indicated in () of the Chart title, it displays the 
-  total number of instances in descending order.
-
-- Object List
-
-  It displays the objects listed in descending order of the differences 
-  between the heap memory used by the objects from the Start snapshot to 
-  the End snapshot.
-  
-  To switch "Delta Rank LineChart" and "Heap Usage StackedAreaChart" to 
-  display "size" or "instance", you can click the "size" button or the
-  "instances" button.
-
-If you click the graph region, then a white vertical line appears at the
-clicked GC Time. In addition, a white vertical line also appears on the
-other graphs(Statistics Chart, Delta Rank LineChart, and Heap Usage
-StackedAreaChart) at the same GC Time, and Heap Usage PieChart is redrawn
-at the same GC Time.
+;Table (Object list)
+: It displays the objects listed in descending order of the differences between the heap memory used by the objects from the Start snapshot to the End snapshot.
 
 ===SnapShot Data Tab===
 
@@ -272,7 +240,7 @@ This tab provides the following display preferences on this screen.
 * '''Ranking:''' It can filter the number of objects which are expanded in a single click.
 
 
-==Thread Recorder Pane( :white_check_mark: )==
+==Thread Recorder Pane==
 
 Thread Recorder tab shows Thread event data with timeline.
 
@@ -294,7 +262,7 @@ Thread Recorder tab shows Thread event data with timeline.
 ** This table view is sortable. So you can move threads which you checked to above when you click table column header.
 
 
-==JVMLive Pane( :white_check_mark: )==
+==JVMLive Pane==
 
 JVMLive provides four features:
 
@@ -345,7 +313,7 @@ The following is the example of the column names in each of the fields in two da
 ;GC Statistics
 :SnapShot Date, Full GC Count, Young GC Count, New Heap Usage, Old Heap Usage, Total Heap Size, GC Cause, GC Time
 
-==Filter( :white_check_mark: )==
+==Filter==
 
 You can limit the number of classes in a view by using a filter option from the "Histogram Tab".
 There are two types of filters: "Exclude Filter" is to remove the specified package name of class, "Class Search" is to select the classes.
@@ -413,23 +381,47 @@ To set the style of class path to Java type signatures, specify the value of the
  replace=true
 
 The following table summarizes the encoding for the Java type signatures, which is the specification of the JNI. 
-  
- --------------------------------------------------------
-   Type Signature                Java Type
- --------------------------------------------------------
-   B                             byte 
-   C                             char 
-   I                             int 
-   S                             short 
-   J                             long 
-   D                             double 
-   F                             float 
-   V                             void
-   Z                             boolean 
-   L fully-qualified-class;      fully-qualified-class
-   [ type                        type[] 
-   /                             . 
- --------------------------------------------------------
+
+{|+
+! Type Signature
+! Java Type
+|-
+| B
+| byte
+|-
+| C
+| char
+|-
+| I
+| int
+|-
+| S
+| short
+|-
+| J
+| long
+|-
+| D
+| double
+|-
+| F
+| float
+|-
+| V
+| void
+|-
+| Z
+| boolean
+|-
+| L fully-qualified-class;
+| fully-qualified-class
+|-
+| [type]
+| type[]
+|-
+| /
+| .
+|}
 
 
 See [http://download.oracle.com/javase/6/docs/technotes/guides/jni/spec/types.html#wp164342 Oracle's document] for more information.
